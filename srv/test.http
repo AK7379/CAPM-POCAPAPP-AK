@@ -1,0 +1,57 @@
+http://localhost:4004/odata/v4/AKservice
+
+http://localhost:4004/odata/v4/AKservice/$metadata
+
+http://localhost:4004/odata/v4/AKservice/employee
+
+//Create
+###
+POST http://localhost:4004/odata/v4/AKservice/employee
+Content-Type: application/json
+
+{
+    "Currency_code" : "USD",
+    "ID" : "ABCGDDF",
+    "nameFirst" : "Anmol",
+    "salaryAmount" : "9999"
+}
+// Read
+###
+GET http://localhost:4004/odata/v4/AKservice/employee/02BD2137-0890-1EEA-A6C2-BB55C19787FB
+
+###
+get http://localhost:4004/odata/v4/AKservice/address
+
+### Get PO Details
+Get http://localhost:4004/odata/v4/AKservice/pohead/74867AD200E41EDBA5D8B06885A60052?$expand=PARTNER_GUID
+ 
+### Update PO Details using Instanse bounded Action
+//POST http://localhost:4004/odata/v4/AKservice/pohead('74867AD200E41EDBA5D8B0C98DC28052')/Catalog…
+//Content-Type: application/json
+ 
+//{}
+ 
+### Get PO Details using Instanse bounded Function
+//GET http://localhost:4004/odata/v4/AKservice/pohead('')/CatalogService.largestOrder()
+
+### Create a new employee
+POST http://localhost:4004/odata/v4/AKservice/createEmployee
+Content-Type: application/json
+
+{
+    "accountNumber" : "12345678",
+    "bankId" : "SBI",
+    "bankName" : "State bank of india",
+    "email" : "sbi.test@gmail.com",
+    "gender" : "M",
+    "language" : "EN",
+    "loginName" : "AKsbiAKsbi",
+    "nameFirst" : "AnmolSbi",
+    "nameInitials" : "AK",
+    "nameLast" : "Khaz",
+    "nameMiddle" : "X",
+    "phone" : "5464546457",
+    "salaryAmount" : "125456"   }
+
+### Get PO Details using Instanse bounded Function
+GET http://localhost:4004/odata/v4/AKservice/getProducts('USD')

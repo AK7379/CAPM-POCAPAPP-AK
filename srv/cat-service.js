@@ -26,7 +26,7 @@ module.exports = cds.service.impl(async function () {
                 NET_AMOUNT: { "+=": 2000 },
                 TAX_AMOUNT: { "+=": 200 },
             }).where(ID);
-
+// test
             response = await transaction.run(SELECT.from(pohead).where(ID));
 
             return response;
